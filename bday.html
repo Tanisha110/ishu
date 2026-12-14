@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14232a">
+<title>Operation Ishan</title>
+<meta name="description" content="A classified birthday case file for Agent Ishan.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕵️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --desk: #14232a;
+  --manila: #dcc48c;
+  --manila-dark: #c9ae6e;
+  --paper: #f6eed9;
+  --ink: #1d2733;
+  --red: #b3261e;
+  --blue: #1f4e8c;
+  --green: #1f6b3a;
+  --note: #f6d860;
+  --type: "Special Elite", "Courier New", monospace;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(44px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at center, transparent 40%, #0a1418 100%),
+    repeating-linear-gradient(90deg, #ffffff06 0 2px, transparent 2px 7px),
+    var(--desk);
+  color: var(--ink);
+  font-family: Barlow, system-ui, sans-serif;
+  font-size: 16px;
+}
+
+/* ---------- folder ---------- */
+.folder {
+  position: relative; width: 100%; max-width: 470px;
+  background: linear-gradient(180deg, var(--manila), var(--manila-dark));
+  border-radius: 4px 14px 14px 14px;
+  padding: 14px;
+  box-shadow: 0 2px 0 #fff3, 0 18px 40px #000a;
+}
+.folder::before { /* tab */
+  content: "CASE FILE · ISHAN";
+  position: absolute; top: -27px; left: 0;
+  padding: 6px 16px 5px; border-radius: 9px 9px 0 0;
+  background: var(--manila); color: #4a3b1c;
+  font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: 1.5px;
+}
+.clip { position: absolute; top: -12px; left: 26px; font-size: 34px; transform: rotate(-12deg); z-index: 3; filter: drop-shadow(0 2px 2px #0004); }
+
+.note { /* sticky note clock */
+  position: absolute; top: -34px; right: 10px; z-index: 4;
+  background: var(--note); padding: 8px 14px 9px;
+  transform: rotate(3deg);
+  box-shadow: 0 6px 12px #0005;
+  font-family: var(--type); text-align: center; line-height: 1.1;
+}
+.note small { display: block; font-size: 10px; letter-spacing: 1px; }
+.note b { font-size: 24px; font-weight: 400; }
+.note.low b { color: var(--red); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+.paper {
+  position: relative; background: var(--paper);
+  padding: 26px 20px 22px;
+  box-shadow: 0 1px 3px #0004;
+  min-height: 420px;
+}
+
+/* ---------- progress ---------- */
+.steps { display: flex; gap: 14px; margin: 0 0 18px; padding: 0; list-style: none;
+  font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: .5px; }
+.steps li { display: flex; align-items: center; gap: 6px; opacity: .45; }
+.steps li.now, .steps li.done { opacity: 1; }
+.steps i { width: 16px; height: 16px; border: 2px solid var(--ink); display: grid; place-items: center;
+  font-style: normal; font-size: 13px; line-height: 1; color: var(--red); font-weight: 800; }
+
+/* ---------- type ---------- */
+h1, h2 { font-family: var(--type); font-weight: 400; margin: 0 0 12px; line-height: 1.15; }
+h1 { font-size: clamp(30px, 9vw, 40px); }
+h2 { font-size: 24px; }
+p { margin: 0 0 12px; line-height: 1.55; }
+.meta { font-family: var(--type); font-size: 14px; line-height: 1.8; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.meta span { opacity: .6; }
+.redact { background: var(--ink); color: transparent; user-select: none; border-radius: 2px; padding: 0 5px; }
+
+.seq { font-family: var(--type); font-size: clamp(24px, 7.5vw, 32px); margin: 18px 0 8px; letter-spacing: 1px; }
+.seq b { display: inline-block; min-width: 1.4em; text-align: center; border: 2px dashed var(--red); color: var(--red); font-weight: 400; }
+.verse { font-family: var(--type); font-size: 18px; line-height: 1.75; margin: 14px 0 18px; padding-left: 14px; border-left: 3px solid var(--red); }
+
+label { display: block; font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: 1.5px; margin: 20px 0 2px; }
+input {
+  width: 100%; padding: 12px 8px; border: 0; border-bottom: 2px solid var(--ink);
+  background: #1d273310; border-radius: 0;
+  font-family: var(--type); font-size: 20px; /* >=16px stops iOS zoom */
+  color: var(--ink); text-align: center; outline: none;
+}
+input:focus { background: #1d273318; border-bottom-color: var(--red); }
+input::placeholder { color: #1d273366; }
+
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+.go {
+  width: 100%; min-height: 52px; margin-top: 14px; border: 0; border-radius: 3px;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--cond); font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase;
+}
+.go:active { transform: translateY(2px); }
+.ghost { background: none; border: 0; padding: 10px 0; margin-top: 6px; color: var(--ink); opacity: .7;
+  font-family: var(--cond); font-weight: 600; font-size: 15px; letter-spacing: 1px; text-decoration: underline; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.hint { display: none; margin: 8px 0 0; padding: 10px 12px; background: var(--note); font-family: var(--type); font-size: 14px; transform: rotate(-1deg); }
+.msg { min-height: 22px; margin: 10px 0 0; font-family: var(--type); font-size: 14px; }
+.msg.bad { color: var(--red); }
+.msg.good { color: var(--green); }
+
+.screen { display: none; }
+.screen.active { display: block; animation: slide .45s ease both; }
+@keyframes slide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+
+/* ---------- stamps ---------- */
+.stamp {
+  display: inline-block; font-family: var(--cond); font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+  padding: 4px 16px; border: 5px double currentColor; border-radius: 6px;
+  color: var(--blue); transform: rotate(-8deg); opacity: .92;
+}
+#stampBox {
+  position: fixed; inset: 0; display: none; place-items: center; z-index: 20; pointer-events: none;
+  background: #0006;
+}
+#stampBox.on { display: grid; }
+#stampBox .stamp { font-size: clamp(38px, 13vw, 62px); background: var(--paper); color: var(--green); animation: slam .5s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes slam {
+  0%   { transform: rotate(-8deg) scale(2.8); opacity: 0; }
+  55%  { transform: rotate(-8deg) scale(.94); opacity: 1; }
+  100% { transform: rotate(-8deg) scale(1); opacity: .95; }
+}
+.win-stamp { color: var(--red); font-size: 34px; margin: 4px 0 18px; animation: slam .5s .3s cubic-bezier(.2,.9,.3,1.2) both; }
+
+/* the one big moment: the location is un-redacted */
+.dest { margin: 16px 0 18px; padding: 16px 14px; border: 2px dashed var(--ink); text-align: center; }
+.dest small { font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: 2px; }
+.loc { position: relative; display: inline-block; margin: 8px 0 4px; font-family: var(--type); font-size: clamp(25px, 8vw, 32px); line-height: 1.2; }
+.loc::after {
+  content: ""; position: absolute; inset: -3px -6px; background: var(--ink);
+  transform-origin: right; animation: unredact 1.1s 1.4s cubic-bezier(.7,0,.2,1) forwards;
+}
+@keyframes unredact { to { transform: scaleX(0); } }
+.dest .where { font-family: var(--type); font-size: 15px; opacity: 0; animation: fadein .5s 2.5s forwards; }
+@keyframes fadein { to { opacity: 1; } }
+
+.foot { margin: 22px 0 0; text-align: center; font-family: var(--cond); font-size: 12px; letter-spacing: 2px; opacity: .55; }
+.bit { position: fixed; top: -14px; width: 9px; height: 13px; z-index: 30; pointer-events: none; animation: fall 3s linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; }
+}
+</style>
+</head>
+
+<body>
+<main class="folder">
+  <div class="clip" aria-hidden="true">📎</div>
+  <div class="note" id="note"><small>TIME LEFT</small><b id="clock">10:00</b></div>
+
+  <div class="paper">
+    <ul class="steps" aria-label="Progress">
+      <li id="p0"><i></i>Briefing</li>
+      <li id="p1"><i></i>Pattern</li>
+      <li id="p2"><i></i>Keeper</li>
+    </ul>
+
+    <!-- BRIEFING -->
+    <section id="s0" class="screen active">
+      <h1>Happy Birthday, Ishan!</h1>
+      <p class="meta">
+        <span>SUBJECT:</span> Agent Ishan<br>
+        <span>STATUS:</span> Birthday<br>
+        <span>OBJECTIVE:</span> Recover the treasure hidden at <span class="redact">the Godrej cupboard</span><br>
+        <span>CLEARANCE:</span> 2 codes required
+      </p>
+      <p>Your birthday treasure is secured and the location is classified. Crack two codes to read the file. You have 10 minutes.</p>
+      <button class="go" id="start">Open the file</button>
+    </section>
+
+    <!-- LEVEL 1 -->
+    <section id="s1" class="screen">
+      <h2>File 1: The Pattern</h2>
+      <p>Every number follows a hidden rule. Find the missing number.</p>
+      <div class="seq">2, 6, 12, 20, 30, <b>?</b></div>
+      <p>Look at the gap between each pair of numbers.</p>
+      <label for="a1">YOUR ANSWER</label>
+      <input id="a1" type="text" inputmode="numeric" autocomplete="off" placeholder="type here">
+      <button class="go" data-check="1">Submit code</button>
+      <button class="ghost" data-hint="1">Ask for a hint</button>
+      <div class="hint" id="h1">The gaps go 4, 6, 8, 10... so what comes next?</div>
+      <p class="msg" id="m1" role="status"></p>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section id="s2" class="screen">
+      <h2>File 2: The Keeper</h2>
+      <p>First code cracked. One more to go.</p>
+      <div class="verse">
+        I have doors, but I am not a house.<br>
+        I have shelves, but I am not a shop.<br>
+        I guard things people wear,<br>
+        yet I never get dressed myself.<br><br>
+        I stand quietly in a room,<br>
+        keeping everything in its place.<br>
+        What am I?
+      </div>
+      <label for="a2">YOUR ANSWER</label>
+      <input id="a2" type="text" autocomplete="off" autocapitalize="none" placeholder="type here">
+      <button class="go" data-check="2">Open final file</button>
+      <button class="ghost" data-hint="2">Ask for a hint</button>
+      <div class="hint" id="h2">I live in a bedroom, and clothes live inside me.</div>
+      <p class="msg" id="m2" role="status"></p>
+    </section>
+
+    <!-- WIN -->
+    <section id="s3" class="screen">
+      <div class="stamp win-stamp">Case closed</div>
+      <h1>Mission accomplished, Agent Ishan.</h1>
+      <p>Both codes cracked. The file is now declassified.</p>
+      <div class="dest">
+        <small>NEXT LOCATION</small><br>
+        <span class="loc">The Godrej Cupboard</span><br>
+        <span class="where">In one of the bedrooms.</span>
+      </div>
+      <p>Your next physical clue is waiting there. Go find it!</p>
+      <button class="ghost" id="replay">Play again</button>
+    </section>
+
+    <p class="foot">OPERATION ISHAN · EYES ONLY</p>
+  </div>
+</main>
+
+<div id="stampBox" aria-hidden="true"><div class="stamp" id="stampTxt">Access granted</div></div>
+
+<script>
+(function () {
+  var ANSWERS = {
+    1: ["42", "forty two", "forty-two"],
+    2: ["cupboard", "wardrobe", "almirah", "closet", "godrej", "the cupboard", "a cupboard", "a wardrobe", "an almirah"]
+  };
+  var START = 600, KEY = "operation-ishan-step";
+  var $ = function (id) { return document.getElementById(id); };
+  var step = 0, seconds = START, timer = null, busy = false;
+
+  function save(n) { try { localStorage.setItem(KEY, String(n)); } catch (e) {} }
+  function load() { try { return parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { return 0; } }
+
+  function show(n) {
+    step = n;
+    document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
+    $("s" + n).classList.add("active");
+    for (var i = 0; i < 3; i++) {
+      var li = $("p" + i), done = n > i;
+      li.className = done ? "done" : (n === i ? "now" : "");
+      li.firstChild.textContent = done ? "✓" : "";
+    }
+    window.scrollTo(0, 0);
+    save(n);
+    var inp = $("s" + n).querySelector("input");
+    if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 400);
+  }
+
+  /* clock */
+  function tick() {
+    if (seconds > 0) seconds--;
+    var m = Math.floor(seconds / 60), s = seconds % 60;
+    $("clock").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    $("note").classList.toggle("low", seconds > 0 && seconds <= 60);
+    if (seconds === 0) {
+      clearInterval(timer);
+      var msg = $("m" + step);
+      if (msg) { msg.className = "msg bad"; msg.textContent = "Time's up! No penalty. Keep going, Agent."; }
+    }
+  }
+  function startClock() { if (!timer) timer = setInterval(tick, 1000); }
+
+  /* answers */
+  function norm(v) { return v.trim().toLowerCase().replace(/\s+/g, " "); }
+
+  function stamp(text, done) {
+    $("stampTxt").textContent = text;
+    var box = $("stampBox");
+    box.classList.remove("on"); void box.offsetWidth; box.classList.add("on");
+    setTimeout(function () { box.classList.remove("on"); done(); }, 1250);
+  }
+
+  function check(n) {
+    if (busy) return;
+    var input = $("a" + n), msg = $("m" + n), val = norm(input.value);
+    if (!val) { msg.className = "msg bad"; msg.textContent = "Write an answer first."; return; }
+    if (ANSWERS[n].indexOf(val) !== -1) {
+      busy = true;
+      msg.textContent = "";
+      if (navigator.vibrate) navigator.vibrate(40);
+      stamp(n === 2 ? "Declassified" : "Access granted", function () {
+        busy = false;
+        show(n + 1);
+        if (n + 1 === 3) confetti();
+      });
+    } else {
+      msg.className = "msg bad";
+      msg.textContent = "ACCESS DENIED. Check the clue and try again.";
+      input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+      if (navigator.vibrate) navigator.vibrate(120);
+    }
+  }
+
+  function confetti() {
+    var colors = ["#dcc48c", "#f6eed9", "#b3261e", "#1f4e8c", "#f6d860"];
+    for (var i = 0; i < 70; i++) {
+      var b = document.createElement("div");
+      b.className = "bit";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.background = colors[Math.floor(Math.random() * colors.length)];
+      b.style.animationDelay = (Math.random() * 1.6) + "s";
+      document.body.appendChild(b);
+      (function (el) { setTimeout(function () { el.remove(); }, 5000); })(b);
+    }
+  }
+
+  /* events */
+  $("start").addEventListener("click", function () { startClock(); show(1); });
+  document.querySelectorAll("[data-check]").forEach(function (b) {
+    b.addEventListener("click", function () { check(+b.dataset.check); });
+  });
+  document.querySelectorAll("[data-hint]").forEach(function (b) {
+    b.addEventListener("click", function () { $("h" + b.dataset.hint).style.display = "block"; b.style.display = "none"; });
+  });
+  [1, 2].forEach(function (n) {
+    $("a" + n).addEventListener("keydown", function (e) { if (e.key === "Enter") check(n); });
+  });
+  $("replay").addEventListener("click", function () {
+    clearInterval(timer); timer = null; seconds = START;
+    $("clock").textContent = "10:00"; $("note").classList.remove("low");
+    [1, 2].forEach(function (n) {
+      $("a" + n).value = ""; $("m" + n).textContent = ""; $("h" + n).style.display = "none";
+    });
+    document.querySelectorAll(".ghost[data-hint]").forEach(function (b) { b.style.display = ""; });
+    show(0);
+  });
+
+  /* resume after reload */
+  var saved = load();
+  show(saved > 3 ? 0 : saved);
+  if (saved > 0 && saved < 3) startClock();
+})();
+</script>
+</body>
+</html>
